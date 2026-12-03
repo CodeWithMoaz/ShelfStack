@@ -1,0 +1,323 @@
+@import "tailwindcss";
+
+@theme {
+  --color-indigo-50: #edf4ed;
+  --color-indigo-100: #dae9dc;
+  --color-indigo-200: #bfd8c3;
+  --color-indigo-300: #9fc2a8;
+  --color-indigo-400: #78a582;
+  --color-indigo-500: #568365;
+  --color-indigo-600: #3e684c;
+  --color-indigo-700: #31553e;
+  --color-indigo-800: #254331;
+  --color-indigo-900: #1a3023;
+  --color-indigo-950: #101e17;
+
+  --color-purple-50: #fbf0e7;
+  --color-purple-100: #f5dfcc;
+  --color-purple-200: #eec7a8;
+  --color-purple-300: #e2a87b;
+  --color-purple-400: #d38b57;
+  --color-purple-500: #c27342;
+  --color-purple-600: #a85c32;
+  --color-purple-700: #884726;
+  --color-purple-800: #66351f;
+  --color-purple-900: #48271b;
+  --color-purple-950: #2d1a13;
+
+  --color-gray-50: #faf8f3;
+  --color-gray-100: #f3efe6;
+  --color-gray-200: #e8e1d5;
+  --color-gray-300: #d4cbbb;
+  --color-gray-400: #a69b88;
+  --color-gray-500: #786f61;
+  --color-gray-600: #5f584d;
+  --color-gray-700: #48443c;
+  --color-gray-800: #322f2a;
+  --color-gray-900: #221f1b;
+  --color-gray-950: #171512;
+
+  --color-slate-50: #f8f7f1;
+  --color-slate-100: #efeee5;
+  --color-slate-200: #e3e1d5;
+  --color-slate-300: #cfccbd;
+  --color-slate-400: #a09b8b;
+  --color-slate-500: #777364;
+  --color-slate-600: #5e5c4f;
+  --color-slate-700: #47483c;
+  --color-slate-800: #30362e;
+  --color-slate-900: #202a23;
+  --color-slate-950: #121b16;
+
+  --color-white: #fffaf0;
+}
+
+:root[data-color-mode="dark"] {
+  color-scheme: dark;
+
+  --color-white: #202a23;
+
+  --color-gray-50: #1d211d;
+  --color-gray-100: #252a25;
+  --color-gray-200: #333a33;
+  --color-gray-300: #899589;
+  --color-gray-400: #aab5a8;
+  --color-gray-500: #b9c3b5;
+  --color-gray-600: #cbd4c8;
+  --color-gray-700: #dee4dc;
+  --color-gray-800: #eef0e9;
+  --color-gray-900: #f7f7f1;
+  --color-gray-950: #fffaf0;
+
+  --color-slate-50: #171e19;
+  --color-slate-100: #202a23;
+  --color-slate-200: #303b32;
+  --color-slate-300: #899589;
+  --color-slate-400: #aab5a8;
+  --color-slate-500: #b9c3b5;
+  --color-slate-600: #cbd4c8;
+  --color-slate-700: #dee4dc;
+  --color-slate-800: #eef0e9;
+  --color-slate-900: #202a23;
+  --color-slate-950: #121b16;
+
+  --color-indigo-50: #18241b;
+  --color-indigo-100: #233227;
+  --color-indigo-200: #2d4432;
+  --color-indigo-300: #3f5b43;
+  --color-indigo-400: #5c7f61;
+  --color-indigo-500: #779c7d;
+  --color-indigo-600: #91b99a;
+  --color-indigo-700: #b2ceb4;
+  --color-indigo-800: #cadfca;
+  --color-indigo-900: #1a3023;
+  --color-indigo-950: #101e17;
+
+  --color-purple-50: #29201b;
+  --color-purple-100: #36261e;
+  --color-purple-200: #503320;
+  --color-purple-300: #714529;
+  --color-purple-400: #955932;
+  --color-purple-500: #b76c3e;
+  --color-purple-600: #c88054;
+  --color-purple-700: #d2946d;
+  --color-purple-800: #e3b18d;
+  --color-purple-900: #48271b;
+  --color-purple-950: #2d1a13;
+
+  --color-emerald-50: #17241b;
+  --color-emerald-100: #203629;
+  --color-emerald-200: #2b4d38;
+  --color-emerald-300: #3a6a4b;
+  --color-emerald-400: #529064;
+  --color-emerald-500: #70ad7d;
+  --color-emerald-600: #8fc49a;
+  --color-emerald-700: #acd4b0;
+  --color-emerald-800: #c7e2c9;
+
+  --color-green-50: #17241b;
+  --color-green-100: #203629;
+  --color-green-200: #2b4d38;
+  --color-green-300: #3a6a4b;
+  --color-green-400: #529064;
+  --color-green-500: #70ad7d;
+  --color-green-600: #8fc49a;
+  --color-green-700: #acd4b0;
+  --color-green-800: #c7e2c9;
+
+  --color-amber-50: #2b2417;
+  --color-amber-100: #3b301b;
+  --color-amber-200: #5c4721;
+  --color-amber-300: #81612c;
+  --color-amber-400: #a77a36;
+  --color-amber-500: #c3954a;
+  --color-amber-600: #d3aa67;
+  --color-amber-700: #dfc087;
+  --color-amber-800: #ead7ad;
+
+  --color-red-50: #2b1d1b;
+  --color-red-100: #3c2521;
+  --color-red-200: #5b3028;
+  --color-red-300: #7b4034;
+  --color-red-400: #a05243;
+  --color-red-500: #c16b5b;
+  --color-red-600: #d58a7b;
+  --color-red-700: #e1a99c;
+  --color-red-800: #edc8bd;
+
+  --color-pink-50: #2b1b22;
+  --color-pink-100: #3d222e;
+  --color-pink-200: #5d2f43;
+  --color-pink-300: #80415d;
+  --color-pink-400: #a95879;
+  --color-pink-500: #c87796;
+  --color-pink-600: #d994ae;
+  --color-pink-700: #e5b2c5;
+  --color-pink-800: #efcfdb;
+
+  --color-rose-50: #2b1b22;
+  --color-rose-100: #3d222e;
+  --color-rose-200: #5d2f43;
+  --color-rose-300: #80415d;
+  --color-rose-400: #a95879;
+  --color-rose-500: #c87796;
+  --color-rose-600: #d994ae;
+  --color-rose-700: #e5b2c5;
+  --color-rose-800: #efcfdb;
+}
+
+:root {
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color-scheme: light;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  color: #282b25;
+  background:
+    radial-gradient(
+      ellipse at 90% 0%,
+      rgba(183, 108, 62, 0.07),
+      transparent 34rem
+    ),
+    #f7f5ee;
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+
+:root[data-color-mode="dark"] body {
+  color: #f0eee5;
+  background:
+    radial-gradient(
+      ellipse at 90% 0%,
+      rgba(183, 108, 62, 0.08),
+      transparent 34rem
+    ),
+    #171e19;
+}
+
+:root[data-color-mode="dark"] .text-white {
+  color: #fffdf8;
+}
+
+:root[data-color-mode="dark"] [class~="bg-[#f3f6f3]"],
+:root[data-color-mode="dark"] [class~="bg-[#f5f8f5]"],
+:root[data-color-mode="dark"] [class~="bg-[#edf4ed]"],
+:root[data-color-mode="dark"] [class~="bg-[#e9efe9]"],
+:root[data-color-mode="dark"] [class~="bg-[#e4ebe5]"] {
+  background-color: #29342c;
+}
+
+:root[data-color-mode="dark"] [class~="text-[#356348]"] {
+  color: #b8d5be;
+}
+
+:root[data-color-mode="dark"] [class~="text-[#234631]"] {
+  color: #d5e6d3;
+}
+
+:root[data-color-mode="dark"] .text-slate-900,
+:root[data-color-mode="dark"] .text-slate-950,
+:root[data-color-mode="dark"] .text-indigo-900,
+:root[data-color-mode="dark"] .text-indigo-950,
+:root[data-color-mode="dark"] .text-purple-900,
+:root[data-color-mode="dark"] .text-purple-950 {
+  color: #e8eee5;
+}
+
+:root[data-color-mode="dark"]
+  input:not(.MuiInputBase-input):not([type="checkbox"]):not([type="radio"]):not(
+    [type="file"]
+  ) {
+  color: #f0eee5;
+  caret-color: #a8cfad;
+}
+
+:root[data-color-mode="dark"] input:not(.MuiInputBase-input)::placeholder {
+  color: #b9c3b5;
+  opacity: 1;
+}
+
+:root[data-color-mode="dark"] .text-indigo-50,
+:root[data-color-mode="dark"] .text-indigo-100,
+:root[data-color-mode="dark"] .text-indigo-200,
+:root[data-color-mode="dark"] .text-indigo-300,
+:root[data-color-mode="dark"] .text-indigo-400,
+:root[data-color-mode="dark"] .text-indigo-500,
+:root[data-color-mode="dark"] .text-indigo-600,
+:root[data-color-mode="dark"] .text-indigo-700,
+:root[data-color-mode="dark"] .text-indigo-800 {
+  color: #c6ddc7;
+}
+
+:root[data-color-mode="dark"] .text-purple-50,
+:root[data-color-mode="dark"] .text-purple-100,
+:root[data-color-mode="dark"] .text-purple-200,
+:root[data-color-mode="dark"] .text-purple-300,
+:root[data-color-mode="dark"] .text-purple-400,
+:root[data-color-mode="dark"] .text-purple-500,
+:root[data-color-mode="dark"] .text-purple-600,
+:root[data-color-mode="dark"] .text-purple-700,
+:root[data-color-mode="dark"] .text-purple-800 {
+  color: #edc9a9;
+}
+
+:root[data-color-mode="dark"] .text-emerald-600,
+:root[data-color-mode="dark"] .text-emerald-700,
+:root[data-color-mode="dark"] .text-green-600,
+:root[data-color-mode="dark"] .text-green-700 {
+  color: #a9d8b0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: -0.035em;
+}
+
+::selection {
+  color: #fffdf8;
+  background: #356348;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(183, 108, 62, 0.65);
+  outline-offset: 3px;
+}
+
+img {
+  display: block;
+}
+
+.MuiButton-root {
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+}
+
+.MuiButton-containedPrimary {
+  box-shadow: 0 5px 14px rgba(53, 99, 72, 0.18);
+}
+
+.MuiButton-containedPrimary:hover {
+  box-shadow: 0 8px 20px rgba(53, 99, 72, 0.24);
+  transform: translateY(-1px);
+}

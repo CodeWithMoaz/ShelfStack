@@ -1,0 +1,23 @@
+$kind: http-request
+name: localhost:5000/api/genres/create
+description: ""
+url: http://localhost:5000/api/genres/create
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"code\": \"Fiction\",\r
+
+    \    \"name\": \"Fiction\",\r
+
+    \    \"description\": \"Suspense & Investigation stories\",\r
+
+    \    \"displayOrder\": 1,\r
+
+    \    \"active\": true,\r
+
+    \    \"parentGenreID\": 352\r
+
+    }"
+order: 1000

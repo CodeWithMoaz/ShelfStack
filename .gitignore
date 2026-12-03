@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+**/application-local.properties
+**/application-*.local.properties
+**/credentials.txt
+**/target/
+**/node_modules/
+**/dist/
+**/.idea/
+**/.vscode/
+frontend/shelfstack-frontend/public/book-covers/*.jpg
+frontend/shelfstack-frontend/src/assets/books/*.jpg
+*.log
+.DS_Store
