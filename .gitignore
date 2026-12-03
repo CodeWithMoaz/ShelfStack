@@ -9,6 +9,7 @@
 **/dist/
 **/.idea/
 **/.vscode/
+frontend/.kilo/
 frontend/shelfstack-frontend/public/book-covers/*.jpg
 frontend/shelfstack-frontend/src/assets/books/*.jpg
 *.log
