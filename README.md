@@ -164,6 +164,8 @@ Endpoints are protected according to the user's role. The frontend stores the JW
 
 The frontend is deployed from `frontend/shelfstack-frontend` by the GitHub Actions workflow when changes are pushed to `main`. It uses local browser storage for sample users, books, loans, reservations, fines, wishlists, and subscription plans; it is a UI demo, not a production authentication system. Changing demo data affects only the current browser.
 
+To redeploy manually, open **Actions → Deploy ShelfStack demo → Run workflow** and select `main`.
+
 Book-cover artwork in the development machine's local assets is not redistributed by this repository. Demo catalog covers are generated from simple shapes and text instead; replace them only with artwork you created or have permission to publish.
 
 ## Tests

@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths:
+      - "README.md"
       - "frontend/shelfstack-frontend/**"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
