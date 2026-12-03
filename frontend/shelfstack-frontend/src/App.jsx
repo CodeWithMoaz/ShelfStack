@@ -24,6 +24,9 @@ import AdminBooks from "./pages/Admin/Books/AdminBooks";
 import AdminLoans from "./pages/Admin/Loans/AdminLoans";
 import AdminReservations from "./pages/Admin/Reservations/AdminReservations";
 import AdminUsers from "./pages/Admin/Users/AdminUsers";
+import { DEMO_MODE } from "./api/client";
+import { resetDemoData } from "./api/demoApi";
+
 function App() {
   return (
     <>
@@ -60,6 +63,21 @@ function App() {
           <Route path="/admin/users" element={<AdminUsers />} />
         </Route>
       </Routes>
+      {DEMO_MODE && (
+        <div
+          role="status"
+          className="fixed bottom-3 right-3 z-[1000] flex max-w-[calc(100vw-1.5rem)] items-center gap-3 rounded-full border border-amber-300/70 bg-amber-50/95 px-3 py-2 text-xs font-semibold text-amber-950 shadow-lg backdrop-blur"
+        >
+          Demo mode · changes are saved in this browser only
+          <button
+            type="button"
+            onClick={resetDemoData}
+            className="rounded-full bg-amber-200 px-2 py-1 font-bold hover:bg-amber-300"
+          >
+            Reset
+          </button>
+        </div>
+      )}
     </>
   );
 }

@@ -1,6 +1,11 @@
+import { demoApiRequest } from "./demoApi";
+
 const API_BASE_URL = (
   import.meta.env.VITE_API_URL || "http://localhost:5000"
 ).replace(/\/+$/, "");
+export const DEMO_MODE =
+  import.meta.env.VITE_DEMO_MODE === "true" ||
+  (!import.meta.env.VITE_API_URL && import.meta.env.VITE_DEMO_MODE !== "false");
 
 export const TOKEN_STORAGE_KEY = "shelfstack-token";
 export const USER_STORAGE_KEY = "shelfstack-user";
@@ -14,6 +19,10 @@ const isPublicAuthRequest = (path) =>
   ].includes(path.split("?")[0]);
 
 export const apiRequest = async (path, options = {}) => {
+  if (DEMO_MODE) {
+    return demoApiRequest(path, options);
+  }
+
   const headers = new Headers(options.headers || {});
   const token = localStorage.getItem(TOKEN_STORAGE_KEY);
   const publicAuthRequest = isPublicAuthRequest(path);

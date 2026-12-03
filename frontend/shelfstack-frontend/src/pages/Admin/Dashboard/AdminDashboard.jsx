@@ -20,7 +20,7 @@ import {
   Tooltip,
 } from "@mui/material";
 import { Link, useNavigate } from "react-router";
-import { apiRequest, getApiErrorMessage } from "../../../api/client";
+import { DEMO_MODE, apiRequest, getApiErrorMessage } from "../../../api/client";
 import { getBookCover } from "../../../assets/books/bookCovers";
 import { navigateToBookDetails } from "../../BookDetails/navigateToBookDetails";
 
@@ -269,7 +269,7 @@ const AdminDashboard = () => {
         <div className="mb-4 flex items-center justify-between">
           <Chip
             icon={<TrendingUp />}
-            label="Connected to live records"
+            label={DEMO_MODE ? "Sample library data" : "Connected to live records"}
             color="success"
             variant="outlined"
             sx={{ bgcolor: "background.paper" }}
@@ -491,7 +491,9 @@ const AdminDashboard = () => {
                     Latest circulation records
                   </h2>
                   <p className="mt-1 text-sm text-gray-500">
-                    Recent loan and reservation updates from the server
+                    {DEMO_MODE
+                      ? "Recent sample loan and reservation activity"
+                      : "Recent loan and reservation updates from the server"}
                   </p>
                 </div>
                 <AutoStories sx={{ color: "primary.main", fontSize: 28 }} />

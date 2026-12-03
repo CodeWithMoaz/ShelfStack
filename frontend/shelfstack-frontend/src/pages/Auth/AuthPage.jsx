@@ -24,6 +24,7 @@ import {
 import ColorModeToggle from "../../ColorModeToggle";
 import { readProfileImage } from "../../utils/profileImage";
 import {
+  DEMO_MODE,
   apiRequest,
   getApiErrorMessage,
   isAdminUser,
@@ -357,6 +358,17 @@ const AuthPage = () => {
                 </button>
               ))}
             </div>
+
+            {DEMO_MODE && !registering && (
+              <Alert
+                severity="info"
+                sx={{ mb: 1.5, py: 0, borderRadius: 2, fontSize: 13 }}
+              >
+                Demo sign-in: <strong>admin@gmail.com</strong> or{" "}
+                <strong>user1@gmail.com</strong>, password{" "}
+                <strong>123123</strong>. Users 2–5 use the same password.
+              </Alert>
+            )}
 
             {error && (
               <Alert

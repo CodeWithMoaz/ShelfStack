@@ -4,6 +4,15 @@ ShelfStack is a full-stack library management application. Readers can explore t
 
 **GitHub:** [CodeWithMoaz](https://github.com/CodeWithMoaz)
 
+**Live frontend demo:** [Open ShelfStack on GitHub Pages](https://codewithmoaz.github.io/ShelfStack/)
+
+The hosted frontend runs in demo mode and does not connect to a backend. Sign in with `admin@gmail.com` or `user1@gmail.com` through `user5@gmail.com`; the password for every demo account is `123123`. Demo changes stay in that browser and are not secure or shared with other visitors.
+
+
+## Demo Video
+
+https://drive.google.com/file/d/1pIAXHc2VvpX_HN8hDx8HP4X6Hk8i4yVr/view?usp=sharing
+
 ## Features
 
 ### Reader experience
@@ -65,6 +74,8 @@ Library Management System/
 - Node.js and pnpm
 
 ## Run locally
+
+By default, the frontend runs with local demo data if `VITE_API_URL` is not set. To explicitly switch it off and use the backend, set `VITE_DEMO_MODE=false` and configure `VITE_API_URL`.
 
 ### 1. Configure MySQL and the backend
 
@@ -149,6 +160,12 @@ The backend currently defines **68 active HTTP endpoint mappings** across 14 con
 
 Endpoints are protected according to the user's role. The frontend stores the JWT session and sends it as a bearer token for authenticated API requests.
 
+## GitHub Pages demo
+
+The frontend is deployed from `frontend/shelfstack-frontend` by the GitHub Actions workflow when changes are pushed to `main`. It uses local browser storage for sample users, books, loans, reservations, fines, wishlists, and subscription plans; it is a UI demo, not a production authentication system. Changing demo data affects only the current browser.
+
+Book-cover artwork in the development machine's local assets is not redistributed by this repository. Demo catalog covers are generated from simple shapes and text instead; replace them only with artwork you created or have permission to publish.
+
 ## Tests
 
 Run the backend tests from `ShelfStack`:
@@ -164,11 +181,3 @@ cd frontend\shelfstack-frontend
 pnpm run build
 pnpm run lint
 ```
-
-## Before publishing to GitHub
-
-**Do not push secrets to a public repository.** Backend credentials and the JWT signing key must be supplied through local environment variables, not committed to source. Rotate credentials and signing keys that have already been exposed. Also check the complete files you plan to upload for secrets and generated files before pushing.
-
-Third-party book-cover artwork is excluded from this repository. The frontend uses a generic placeholder when a book has no cover URL. Only add cover images you created or have permission to redistribute.
-
-Once secrets have been removed, create a repository under [CodeWithMoaz](https://github.com/CodeWithMoaz), then push this project directory as the repository root so this README appears on the repository front page.
